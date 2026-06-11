@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: cool-herschel-0e406cafe8-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-197e05-coll-7c6a539855f245cf821e35421f976839/ # e.g. /infallible-naveen-... cool-herschel-0e406cafe8/
+  scaleTargetRef:
+    name: cool-herschel-0e406cafe8-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: cool-herschel-0e406cafe8-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
